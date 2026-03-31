@@ -1,0 +1,19 @@
+{
+    "timestamp": "2026-03-29_15-52-24",
+    "algorithm": "DDPG",
+    "agent_parameters": {
+        "alpha_actor_lr": 0.0002,
+        "beta_critic_lr": 0.002,
+        "tau": 0.005,
+        "batch_size": 128,
+        "layer1_size": 512,
+        "layer2_size": 512,
+        "max_mem": 100000,
+        "noise_type": "OU",
+        "gamma": 0.99
+    },
+    "environment_parameters": {
+        "gridsize": 30,
+        "max_steps": 1000
+    }
+}
