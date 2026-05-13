@@ -15,6 +15,7 @@ class CriticNetwork(nn.Module):
         fc2_dims,
         n_actions,
         name,
+        device="cpu",
         chkpt_dir="./tmp/ddpg",
     ):
         super(CriticNetwork, self).__init__()
@@ -46,7 +47,12 @@ class CriticNetwork(nn.Module):
         T.nn.init.uniform_(self.q.bias.data, -f3, f3)
 
         self.optimizer = optim.Adam(self.parameters(), lr=beta)
-        self.device = T.device("cuda:0" if T.cuda.is_available() else "cpu")
+        if device == "cuda:0":
+            self.device = T.device("cuda:0")
+        elif device == "cpu":
+            self.device = T.device("cpu")
+        else:
+            self.device = T.device("cuda:0" if T.cuda.is_available() else "cpu")
 
         self.to(self.device)
 
@@ -81,6 +87,7 @@ class ActorNetwork(nn.Module):
         fc2_dims,
         n_actions,
         name,
+        device="cpu",
         chkpt_dir="./tmp/ddpg",
     ):
         super(ActorNetwork, self).__init__()
@@ -115,7 +122,12 @@ class ActorNetwork(nn.Module):
         # self.mu.bias.data.uniform_(-f3, f3)
 
         self.optimizer = optim.Adam(self.parameters(), lr=alpha)
-        self.device = T.device("cuda:0" if T.cuda.is_available() else "cpu")
+        if device == "cuda:0":
+            self.device = T.device("cuda:0")
+        elif device == "cpu":
+            self.device = T.device("cpu")
+        else:
+            self.device = T.device("cuda:0" if T.cuda.is_available() else "cpu")
 
         self.to(self.device)
 
